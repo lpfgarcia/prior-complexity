@@ -17,6 +17,29 @@ All real datasets are stored in a single folder, `data/processed/`, as `<source>
 
 The same dataset often appears in more than one benchmark. Duplicates are found by comparing names in lowercase with every non-alphanumeric character removed, and only the first file in alphabetical order is kept. Datasets with more than 1M rows are dropped.
 
+## Complexity measures
+
+The 16 measures below come from [Lorena et al. (2019)](https://arxiv.org/abs/1808.03591) and are extracted with `pymfe`. Higher values mean a harder problem. Measures that return several values (per feature, class pair or example) are averaged (`.nanmean` columns).
+
+| Group | Measure | Description |
+|---|---|---|
+| Feature overlap | `f1` | Fisher's discriminant ratio of each feature |
+| | `f1v` | Fisher's ratio along the best separating direction |
+| | `f2` | Volume of the region where classes overlap |
+| | `f3` | Fraction of examples the best single feature cannot separate |
+| | `f4` | Fraction of examples no combination of features can separate |
+| Linearity | `l1` | Distance of misclassified examples to a linear SVM boundary |
+| | `l2` | Error rate of a linear SVM |
+| | `l3` | Linear SVM error on interpolated examples |
+| Neighborhood | `n1` | Fraction of examples on the class boundary (minimum spanning tree) |
+| | `n2` | Distance to same-class vs. other-class nearest neighbor |
+| | `n3` | Leave-one-out error of 1-NN |
+| Dimensionality | `t2` | Features per example |
+| | `t3` | PCA components (95% variance) per example |
+| | `t4` | PCA components (95% variance) per feature |
+| Class imbalance | `c1` | Entropy of class proportions (1 = balanced) |
+| | `c2` | Imbalance ratio (0 = balanced) |
+
 ## Repository structure
 
 ```
@@ -26,6 +49,7 @@ results/            # complexity measures, one row per dataset
 src/kumo_prior/     # standalone copy of the Kumo Tabular prior
 run.sh              # SLURM job that runs 02_extract.ipynb
 ```
+
 
 ## Setup
 
